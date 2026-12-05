@@ -159,13 +159,13 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
 
           <nav
             aria-label="Primary"
-            className="hidden min-w-0 flex-nowrap items-center gap-1 xl:flex"
+            className="hidden min-w-0 flex-1 flex-nowrap items-center justify-center gap-0.5 overflow-hidden xl:flex"
           >
             <Link
               to="/"
               onClick={() => setActiveCategory(null)}
               aria-current={isRouteActive('/') ? 'page' : undefined}
-              className={`inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap px-2 text-[13px] font-medium transition-colors ${
                 isRouteActive('/')
                   ? 'border-b-2 border-lime font-bold text-ink'
                   : 'text-muted hover:text-ink'
@@ -179,7 +179,7 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
               aria-expanded={activeCategory === 'journals'}
               aria-controls={megaMenuId}
               onClick={() => toggleCategory('journals')}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2 text-[13px] font-medium transition-colors ${
                 activeCategory === 'journals' || isRouteActive('/journals')
                   ? 'border-b-2 border-lime font-bold text-ink'
                   : 'text-muted hover:text-ink'
@@ -199,7 +199,7 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
               aria-expanded={activeCategory === 'books'}
               aria-controls={megaMenuId}
               onClick={() => toggleCategory('books')}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2 text-[13px] font-medium transition-colors ${
                 activeCategory === 'books' || isRouteActive('/books') || isRouteActive('/collections')
                   ? 'border-b-2 border-lime font-bold text-ink'
                   : 'text-muted hover:text-ink'
@@ -218,7 +218,7 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
               to="/articles"
               onClick={() => setActiveCategory(null)}
               aria-current={isRouteActive('/articles') ? 'page' : undefined}
-              className={`inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap px-2 text-[13px] font-medium transition-colors ${
                 isRouteActive('/articles')
                   ? 'border-b-2 border-lime font-bold text-ink'
                   : 'text-muted hover:text-ink'
@@ -232,7 +232,7 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
               aria-expanded={activeCategory === 'subjects'}
               aria-controls={megaMenuId}
               onClick={() => toggleCategory('subjects')}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2 text-[13px] font-medium transition-colors ${
                 activeCategory === 'subjects' || isRouteActive('/subjects')
                   ? 'border-b-2 border-lime font-bold text-ink'
                   : 'text-muted hover:text-ink'
@@ -252,7 +252,7 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
               aria-expanded={activeCategory === 'publish-with-us'}
               aria-controls={megaMenuId}
               onClick={() => toggleCategory('publish-with-us')}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2 text-[13px] font-medium transition-colors ${
                 activeCategory === 'publish-with-us' ||
                 isRouteActive('/publish-with-us') ||
                 isRouteActive('/submit-proposal') ||
@@ -277,8 +277,10 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
               aria-expanded={activeCategory === 'authors'}
               aria-controls={megaMenuId}
               onClick={() => toggleCategory('authors')}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
-                activeCategory === 'authors' || isRouteActive('/authors') || isRouteActive('/submit')
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2 text-[13px] font-medium transition-colors ${
+                activeCategory === 'authors' ||
+                isRouteActive('/authors') ||
+                location.pathname === '/submit'
                   ? 'border-b-2 border-lime font-bold text-ink'
                   : 'text-muted hover:text-ink'
               }`}
@@ -292,31 +294,18 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
               />
             </button>
 
-            <Link
-              to="/librarians"
-              onClick={() => setActiveCategory(null)}
-              aria-current={isRouteActive('/librarians') ? 'page' : undefined}
-              className={`inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
-                isRouteActive('/librarians')
-                  ? 'border-b-2 border-lime font-bold text-ink'
-                  : 'text-muted hover:text-ink'
-              }`}
-            >
-              Librarians
-            </Link>
-
             <button
               type="button"
               aria-expanded={activeCategory === 'about'}
               aria-controls={megaMenuId}
               onClick={() => toggleCategory('about')}
-              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2 text-[13px] font-medium transition-colors ${
                 activeCategory === 'about' || isRouteActive('/about') || isRouteActive('/open-access')
                   ? 'border-b-2 border-lime font-bold text-ink'
                   : 'text-muted hover:text-ink'
               }`}
             >
-              <span>About Us</span>
+              <span>About</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform ${
                   activeCategory === 'about' ? 'rotate-180' : ''
@@ -393,7 +382,7 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
             <Link
               to="/submit"
               onClick={() => setActiveCategory(null)}
-              className="hidden min-h-[40px] items-center justify-center whitespace-nowrap rounded-full bg-lime px-5 text-[13px] font-bold text-ink transition-all hover:bg-lime-hover active:scale-95 md:inline-flex"
+              className="hidden min-h-[40px] items-center justify-center whitespace-nowrap rounded-full bg-lime px-4 text-xs font-bold text-ink transition-all hover:bg-lime-hover active:scale-95 md:inline-flex"
             >
               Submit Manuscript
             </Link>
