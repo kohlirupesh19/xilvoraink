@@ -14,12 +14,13 @@ const FOOTER_COLUMNS: {
   {
     heading: 'Publish',
     links: [
-      { label: 'Books', to: '/books' },
-      { label: 'Journals', to: '/journals' },
-      { label: 'Articles', to: '/articles' },
-      { label: 'Collections', to: '/collections' },
+      { label: 'Publish With Us', to: '/publish-with-us' },
+      { label: 'Propose a Book', to: '/publish-with-us/books' },
+      { label: 'Propose a Journal', to: '/publish-with-us/journals' },
+      { label: 'Conference Proceedings', to: '/publish-with-us/conference-proceedings' },
+      { label: 'Books Catalog', to: '/books' },
+      { label: 'Journals Directory', to: '/journals' },
       { label: 'Open Access', to: '/open-access' },
-      { label: 'Proceedings', to: '/proceedings' },
     ],
   },
   {

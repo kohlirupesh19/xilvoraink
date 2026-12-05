@@ -7,6 +7,7 @@ export type MegaMenuCategory =
   | 'journals'
   | 'books'
   | 'subjects'
+  | 'publish-with-us'
   | 'open-access'
   | 'authors'
   | 'about';
@@ -149,6 +150,35 @@ const MENU_DATA: Record<
           { label: 'Editorial Board', to: '/editorial-board' },
           { label: 'For Editors & Societies', to: '/editors' },
           { label: 'For Reviewers', to: '/reviewers' },
+        ],
+      },
+    ],
+  },
+  'publish-with-us': {
+    title: 'Publish With Us — Book, Journal & Conference Proposals',
+    primaryLink: {
+      label: 'Submit a Publishing Proposal',
+      to: '/submit-proposal',
+      description:
+        'Partner with Xilvora Ink to propose academic books, launch new journals, or publish peer-reviewed conference proceedings.',
+    },
+    columns: [
+      {
+        heading: 'Proposal Categories',
+        links: [
+          { label: 'Explore Publish With Us', to: '/publish-with-us' },
+          { label: 'Propose a Book', to: '/publish-with-us/books' },
+          { label: 'Propose a Journal', to: '/publish-with-us/journals' },
+          { label: 'Conference Proceedings', to: '/publish-with-us/conference-proceedings' },
+        ],
+      },
+      {
+        heading: 'Guidelines, Tracking & Tools',
+        links: [
+          { label: 'Publishing Guidelines & Templates', to: '/publishing-guidelines' },
+          { label: 'Proposal Tracking', to: '/proposal-tracking' },
+          { label: 'Frequently Asked Questions', to: '/proposal-faq' },
+          { label: 'Editorial Admin Workspace (Demo)', to: '/admin/proposals' },
         ],
       },
     ],

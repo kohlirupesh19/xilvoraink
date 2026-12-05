@@ -249,6 +249,31 @@ export function GlobalHeader({ onOpenSearchModal }: GlobalHeaderProps) {
 
             <button
               type="button"
+              aria-expanded={activeCategory === 'publish-with-us'}
+              aria-controls={megaMenuId}
+              onClick={() => toggleCategory('publish-with-us')}
+              className={`inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${
+                activeCategory === 'publish-with-us' ||
+                isRouteActive('/publish-with-us') ||
+                isRouteActive('/submit-proposal') ||
+                isRouteActive('/proposal-') ||
+                isRouteActive('/publishing-guidelines') ||
+                isRouteActive('/admin/proposals')
+                  ? 'border-b-2 border-lime font-bold text-ink'
+                  : 'text-muted hover:text-ink'
+              }`}
+            >
+              <span>Publish With Us</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${
+                  activeCategory === 'publish-with-us' ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            <button
+              type="button"
               aria-expanded={activeCategory === 'authors'}
               aria-controls={megaMenuId}
               onClick={() => toggleCategory('authors')}

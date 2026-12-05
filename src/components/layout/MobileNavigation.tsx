@@ -60,6 +60,20 @@ const MOBILE_SECTIONS: MobileSection[] = [
     ],
   },
   {
+    id: 'publish-with-us',
+    title: 'Publish With Us (Proposals)',
+    links: [
+      { label: 'Publish With Us Overview', to: '/publish-with-us' },
+      { label: 'Submit a Publishing Proposal', to: '/submit-proposal' },
+      { label: 'Propose a Book', to: '/publish-with-us/books' },
+      { label: 'Propose a Journal', to: '/publish-with-us/journals' },
+      { label: 'Conference Proceedings', to: '/publish-with-us/conference-proceedings' },
+      { label: 'Publishing Guidelines & Templates', to: '/publishing-guidelines' },
+      { label: 'Proposal Tracking', to: '/proposal-tracking' },
+      { label: 'Proposal FAQ', to: '/proposal-faq' },
+    ],
+  },
+  {
     id: 'authors',
     title: 'For Authors & Editors',
     links: [

@@ -63,6 +63,39 @@ const JournalEditorialBoardPage = lazy(() => import('./pages/JournalEditorialBoa
 const ArticlePdfPage = lazy(() => import('./pages/ArticlePdfPage'));
 const CollectionsPage = lazy(() => import('./pages/CollectionsPage'));
 const AuthorSubmissionsPage = lazy(() => import('./pages/AuthorSubmissionsPage'));
+const PublishWithUsPage = lazy(() => import('./pages/proposals/PublishWithUsPage'));
+const BookPublishingLandingPage = lazy(() =>
+  import('./pages/proposals/CategoryPublishingLandingPage').then((m) => ({
+    default: m.BookPublishingLandingPage,
+  })),
+);
+const JournalPublishingLandingPage = lazy(() =>
+  import('./pages/proposals/CategoryPublishingLandingPage').then((m) => ({
+    default: m.JournalPublishingLandingPage,
+  })),
+);
+const ConferencePublishingLandingPage = lazy(() =>
+  import('./pages/proposals/CategoryPublishingLandingPage').then((m) => ({
+    default: m.ConferencePublishingLandingPage,
+  })),
+);
+const ProposalGuidelinesHubPage = lazy(() => import('./pages/proposals/ProposalGuidelinesHubPage'));
+const CategoryGuidelineCenterPage = lazy(() => import('./pages/proposals/CategoryGuidelineCenterPage'));
+const SubmitProposalHubPage = lazy(() => import('./pages/proposals/SubmitProposalHubPage'));
+const BookProposalPage = lazy(() =>
+  import('./pages/proposals/ProposalWizardPages').then((m) => ({ default: m.BookProposalPage })),
+);
+const JournalProposalPage = lazy(() =>
+  import('./pages/proposals/ProposalWizardPages').then((m) => ({ default: m.JournalProposalPage })),
+);
+const ConferenceProposalPage = lazy(() =>
+  import('./pages/proposals/ProposalWizardPages').then((m) => ({
+    default: m.ConferenceProposalPage,
+  })),
+);
+const ProposalTrackingPage = lazy(() => import('./pages/proposals/ProposalTrackingPage'));
+const ProposalFaqPage = lazy(() => import('./pages/proposals/ProposalFaqPage'));
+const AdminProposalsPage = lazy(() => import('./pages/proposals/AdminProposalsPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function ScrollToTop() {
@@ -260,6 +293,36 @@ export function App() {
                 />
               }
             />
+
+            {/* I. Publishing Proposal Submission & Editorial Management Module */}
+            <Route path="/publish-with-us" element={<PublishWithUsPage />} />
+            <Route path="/publish-with-us/books" element={<BookPublishingLandingPage />} />
+            <Route path="/publish-with-us/journals" element={<JournalPublishingLandingPage />} />
+            <Route
+              path="/publish-with-us/conference-proceedings"
+              element={<ConferencePublishingLandingPage />}
+            />
+            <Route path="/publishing-guidelines" element={<ProposalGuidelinesHubPage />} />
+            <Route
+              path="/proposal-guidelines/books"
+              element={<CategoryGuidelineCenterPage guidelineKey="books" />}
+            />
+            <Route
+              path="/proposal-guidelines/journals"
+              element={<CategoryGuidelineCenterPage guidelineKey="journals" />}
+            />
+            <Route
+              path="/proposal-guidelines/conference-proceedings"
+              element={<CategoryGuidelineCenterPage guidelineKey="conference-proceedings" />}
+            />
+            <Route path="/submit-proposal" element={<SubmitProposalHubPage />} />
+            <Route path="/submit-proposal/book" element={<BookProposalPage />} />
+            <Route path="/submit-proposal/journal" element={<JournalProposalPage />} />
+            <Route path="/submit-proposal/conference" element={<ConferenceProposalPage />} />
+            <Route path="/proposal-tracking" element={<ProposalTrackingPage />} />
+            <Route path="/proposal-tracking/:proposalId" element={<ProposalTrackingPage />} />
+            <Route path="/proposal-faq" element={<ProposalFaqPage />} />
+            <Route path="/admin/proposals" element={<AdminProposalsPage />} />
 
             {/* Explicit 404 & Catch-all */}
             <Route path="/404" element={<NotFoundPage />} />
