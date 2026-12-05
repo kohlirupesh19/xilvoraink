@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-page: #FFFFFF;
+  --color-surface: #F7F7F7;
+  --color-surface-soft: #F6F3F2;
+  --color-lime: #D8FD34;
+  --color-lime-hover: #CDF126;
+  --color-olive: #546500;
+  --color-ink: #050505;
+  --color-charcoal: #303030;
+  --color-muted: #6B6B6B;
+  --color-border: #E8E8E8;
+  --color-error: #FF3B30;
+
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', Times, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--color-ink);
+    background-color: var(--color-page);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid #050505;
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+.hero-glow {
+  background: radial-gradient(circle at 85% 15%, rgba(216, 253, 52, 0.24) 0%, rgba(255, 255, 255, 0) 56%);
+}
+
+.ambient-card {
+  box-shadow: 0 4px 16px rgba(5, 5, 5, 0.04);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom range slider with #D8FD34 lime thumb from Stitch catalog */
+input[type="range"].lime-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #E8E8E8;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].lime-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #D8FD34;
+  border: 2px solid #050505;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(5, 5, 5, 0.14);
+}
+
+input[type="range"].lime-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #D8FD34;
+  border: 2px solid #050505;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(5, 5, 5, 0.14);
+}
+
+/* Article reading preferences */
+.reading-large .reading-prose p,
+.reading-large .reading-abstract {
+  font-size: 1.25rem;
+  line-height: 2rem;
+}
+
+.reading-dyslexia .reading-prose,
+.reading-dyslexia .reading-abstract {
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+}
+
+.reading-dyslexia .reading-prose p,
+.reading-dyslexia .reading-abstract {
+  line-height: 2.125rem;
+}
+
+/* Visually hidden utility (accessible to screen readers; reveals on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native modal <dialog> styling & scroll-containment */
+dialog {
+  color: var(--color-ink);
+  background-color: var(--color-page);
+  border: 1px solid var(--color-border);
+  padding: 0;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(5, 5, 5, 0.56);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Scroll-progress indicator using CSS scroll-timeline when supported */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes xilvora-scroll-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-native {
+      transform-origin: 0 50%;
+      animation: xilvora-scroll-grow auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Responsive @container scholarly metadata & data tables */
+.scholarly-table-container {
+  container-type: inline-size;
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+.scholarly-table-container table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.scholarly-table-container thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@container (width < 600px) {
+  .scholarly-table-container table,
+  .scholarly-table-container thead,
+  .scholarly-table-container tbody,
+  .scholarly-table-container tr,
+  .scholarly-table-container th,
+  .scholarly-table-container td {
+    display: block;
+    width: 100%;
+  }
+
+  .scholarly-table-container thead {
+    display: none;
+  }
+
+  .scholarly-table-container tbody tr {
+    margin-block-end: 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background-color: var(--color-page);
+    padding: 0.75rem 1rem;
+  }
+
+  .scholarly-table-container tbody tr:last-child {
+    margin-block-end: 0;
+  }
+
+  .scholarly-table-container tbody th {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.375rem 0;
+    font-weight: 600;
+    color: var(--color-ink);
+    background-color: transparent;
+  }
+
+  .scholarly-table-container tbody td {
+    padding: 0.375rem 0;
+    border-bottom: 1px solid #F0EDED;
+    overflow-wrap: anywhere;
+  }
+
+  .scholarly-table-container tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .scholarly-table-container tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+    margin-bottom: 0.125rem;
+  }
+}
